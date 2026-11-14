@@ -1,0 +1,334 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+  Design tokens. "Paper and ink" with one loud colour: a highlighter lime that is only
+  ever a fill behind dark text (it marks what matters: match scores, the primary action).
+  Everything else is neutral, so the data is the loudest thing on the page.
+*/
+:root {
+  color-scheme: light;
+  --paper: #f5f2ea;
+  --surface: #fffdf8;
+  --sunken: #ece8dc;
+  --ink: #16140f;
+  --ink-2: #4a463c;
+  --muted: #7a7566;
+  --line: #ddd7c8;
+  --line-strong: #c4bdaa;
+  --accent: #c8f04a;
+  --accent-ink: #18200a;
+  --link: #2742d8;
+  --good: #1f7a3a;
+  --warn: #a15c00;
+  --bad: #b3261e;
+  --good-bg: #e3f1e0;
+  --warn-bg: #f7ead0;
+  --bad-bg: #f8e1dd;
+  /* chart roles (validated categorical order: blue, orange, aqua, yellow) */
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-neutral: #b9b3a2;
+  --grid: #e4dfd1;
+  --shadow: 0 1px 2px rgb(22 20 15 / 0.06), 0 8px 24px -12px rgb(22 20 15 / 0.18);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #100f0c;
+  --surface: #191813;
+  --sunken: #0b0a08;
+  --ink: #efebdd;
+  --ink-2: #c5c0b0;
+  --muted: #938d7c;
+  --line: #2b2921;
+  --line-strong: #403d31;
+  --accent: #c8f04a;
+  --accent-ink: #18200a;
+  --link: #9db0ff;
+  --good: #6fcf8a;
+  --warn: #f0b955;
+  --bad: #f08a80;
+  --good-bg: #15291b;
+  --warn-bg: #2e2412;
+  --bad-bg: #33181a;
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-neutral: #5a5648;
+  --grid: #26241d;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.7);
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-link: var(--link);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-good-bg: var(--good-bg);
+  --color-warn-bg: var(--warn-bg);
+  --color-bad-bg: var(--bad-bg);
+  --shadow-card: var(--shadow);
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    min-height: 100dvh;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button,
+  [role='button'],
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.02;
+  }
+  .mark {
+    background: linear-gradient(transparent 12%, var(--accent) 12%, var(--accent) 88%, transparent 88%);
+    color: var(--accent-ink);
+    padding: 0 0.18em;
+    border-radius: 3px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    height: 2.25rem;
+    padding: 0 0.85rem;
+    border-radius: 9px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 550;
+    white-space: nowrap;
+    transition:
+      background 0.12s,
+      border-color 0.12s,
+      transform 0.06s;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: var(--ink);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+  }
+  .btn-primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent);
+    border-color: var(--accent-ink);
+    color: var(--accent-ink);
+  }
+  .btn-accent {
+    background: var(--accent);
+    border-color: var(--accent-ink);
+    color: var(--accent-ink);
+  }
+  .btn-ghost {
+    border-color: transparent;
+    background: transparent;
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--sunken);
+    border-color: transparent;
+  }
+  .btn-sm {
+    height: 1.85rem;
+    padding: 0 0.6rem;
+    font-size: 12.5px;
+    border-radius: 8px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    height: 1.5rem;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .chip-have {
+    background: var(--accent);
+    border-color: transparent;
+    color: var(--accent-ink);
+    font-weight: 550;
+  }
+  .input {
+    width: 100%;
+    height: 2.5rem;
+    padding: 0 0.8rem;
+    border-radius: 9px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .input::placeholder {
+    color: var(--muted);
+  }
+  .input:focus {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, var(--sunken) 0%, var(--line) 50%, var(--sunken) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+    border-radius: 8px;
+  }
+  .prose-job h3 {
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    margin: 1.4rem 0 0.45rem;
+    color: var(--ink);
+  }
+  .prose-job p {
+    margin: 0.55rem 0;
+    color: var(--ink-2);
+  }
+  .prose-job ul {
+    margin: 0.4rem 0;
+    padding-left: 1.1rem;
+    list-style: disc;
+    color: var(--ink-2);
+  }
+  .prose-job li {
+    margin: 0.22rem 0;
+    padding-left: 0.15rem;
+  }
+  .prose-job li::marker {
+    color: var(--line-strong);
+  }
+  .prose-job strong {
+    color: var(--ink);
+    font-weight: 650;
+  }
+  .prose-job code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: var(--sunken);
+    padding: 0.05em 0.3em;
+    border-radius: 4px;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.rise {
+  animation: rise 0.28s ease-out both;
+}
+.caret::after {
+  content: '▍';
+  margin-left: 1px;
+  animation: blink 1s steps(1) infinite;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .skeleton,
+  .caret::after {
+    animation: none;
+  }
+}

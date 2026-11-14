@@ -1,0 +1,50 @@
+[project]
+name = "jobmate-api"
+version = "2.0.0"
+description = "JobMate API: hybrid-search RAG over live job postings, resume intelligence and an agentic job-search copilot."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sqlalchemy>=2.0.36",
+    "psycopg[binary]>=3.2",
+    "pgvector>=0.3.6",
+    "numpy>=2.0",
+    "pydantic[email]>=2.9",
+    "pydantic-settings>=2.6",
+    "openai>=1.100",
+    "httpx>=0.27",
+    "pypdf>=5.0",
+    "python-docx>=1.1",
+    "python-multipart>=0.0.12",
+    "argon2-cffi>=23.1",
+    "pyjwt>=2.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.7"]
+
+[project.scripts]
+jobmate = "jobmate.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["jobmate*"]
+
+[tool.setuptools.package-data]
+jobmate = ["data/*.json", "evals/*.jsonl"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["db: needs a running Postgres with pgvector (docker compose up -d db)"]
